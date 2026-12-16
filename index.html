@@ -295,31 +295,45 @@ button.tc-pill{cursor:pointer}
 .toggle input:checked+.toggle-slider::before{transform:translateX(20px)}
 
 /* CALENDAR */
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.15rem;margin-bottom:.75rem}
-.cal-header-row{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;margin-bottom:.5rem}
-.cal-dow{text-align:center;font-size:.75rem;font-weight:600;color:var(--muted);padding:.25rem}
-.cal-day{min-height:48px;padding:.25rem;border-radius:var(--radius-sm);border:1px solid transparent;cursor:pointer;transition:all .2s;background:#fff}
-.cal-day:hover{background:#f8fafc;border-color:var(--border)}
-.cal-day.today{border-color:var(--teal);background:#f0fdff}
-.cal-day.other-month{opacity:.35}
-.cal-day.selected{background:#e0f2fe;border-color:var(--teal)}
-.cal-day-num{font-size:.8rem;font-weight:600;margin-bottom:.1rem}
-.cal-lunar{font-size:.62rem;color:#555;line-height:1.1;margin-bottom:.1rem}
-.cal-lunar.lunar-first{color:#e53e3e;font-weight:600}
-.cal-lunar.solar-term{color:#e040a0;font-weight:600}
-.cal-lunar.ph{color:#b45309;font-weight:600}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem 0;margin-bottom:.25rem}
+.cal-header-row{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:.4rem}
+.cal-dow{text-align:center;font-size:.7rem;font-weight:600;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;padding:.2rem 0}
+.cal-day{height:58px;padding:.3rem 0 0;border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:background .15s;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0}
+.cal-day:hover{background:#f8fafc}
+.cal-day.other-month{opacity:.35;cursor:default}
 .cal-day.ph-day{background:#fffbeb}
-.cal-dot{display:flex;gap:.2rem;flex-wrap:wrap}
-.dot{width:6px;height:6px;border-radius:50%}
-.dot-trip{background:var(--teal)}
-.dot-busy{background:var(--danger)}
-.cal-month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-.cal-month-nav h2{font-size:1.05rem;font-weight:700}
-.btn-nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.cal-detail{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-top:1rem}
-.busy-chip{display:flex;align-items:center;justify-content:space-between;background:#fef2f2;border:1px solid #fecaca;border-radius:var(--radius-sm);padding:.625rem .875rem;margin-bottom:.5rem}
-.busy-chip .time{font-weight:600;font-size:.875rem;color:#991b1b}
-.busy-chip .reason{font-size:.8rem;color:#b91c1c}
+.cal-day.selected{background:#E6F4F5;border-color:#0D7C86}
+.cal-day.today .cal-day-num,.cal-day.selected .cal-day-num{color:#0D7C86}
+.cal-day.today .cal-day-num{font-weight:800}
+.cal-day-num{font-size:.9rem;font-weight:600;line-height:1.25}
+.cal-lunar{font-size:clamp(8px,2.6vw,11px);color:#64748b;line-height:1.15;white-space:nowrap;overflow:visible}
+.cal-lunar.hl{color:#EF4444;font-weight:600}
+.cal-day.selected .cal-lunar:not(.hl){color:#0D7C86}
+.cal-ph{font-size:8px;line-height:1.1;color:#b45309;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 1px}
+.cal-dot{display:flex;gap:2px;justify-content:center;margin-top:auto;padding-bottom:4px;min-height:8px}
+.dot{width:4px;height:4px;border-radius:50%}
+.dot-trip{background:#0D7C86}
+.dot-busy{background:#EF4444}
+.cal-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:.9rem .75rem .6rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;padding:0 .25rem}
+.cal-month-nav{display:flex;align-items:center;gap:.25rem}
+.cal-month-nav h2{font-size:1.05rem;font-weight:600;color:#0f172a;min-width:8.5rem;text-align:center}
+.btn-nav{width:28px;height:28px;border-radius:50%;border:none;background:transparent;color:#334155;font-size:1.4rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-nav:active{background:#f1f5f9}
+.cal-legend{display:flex;gap:.7rem;font-size:.8rem;color:var(--muted);align-items:center}
+.cal-legend span{display:flex;gap:.3rem;align-items:center}
+.cal-legend i{width:8px;height:8px;border-radius:50%;display:block}
+.cal-detail{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1rem;margin-top:.75rem}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.9rem}
+.cd-head h3{font-size:1.1rem;font-weight:700;color:#0f172a}
+.cd-head small{display:block;font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.cd-add{background:#0D7C86;color:#fff;border:none;border-radius:12px;padding:.5rem .9rem;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.cd-lbl{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem}
+.busy-chip{display:flex;align-items:center;justify-content:space-between;background:rgba(254,242,242,.7);border:1px solid #fecaca;border-radius:12px;padding:.6rem .8rem;margin-bottom:.5rem}
+.busy-chip .time{display:flex;align-items:center;gap:.4rem;font-weight:700;font-size:.95rem;color:#DC2626}
+.busy-chip .reason{font-size:.75rem;color:var(--muted);margin-top:.1rem}
+.cd-empty{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:.7rem .85rem;font-size:.9rem;color:#475569}
+.cd-plus{width:34px;height:34px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:#334155;font-size:1.2rem;cursor:pointer;line-height:1;flex-shrink:0}
 .busy-actions{display:flex;gap:.375rem}
 .btn-icon{width:28px;height:28px;border-radius:6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:background .2s}
 .btn-icon:hover{background:#f1f5f9}
@@ -414,10 +428,19 @@ button.tc-pill{cursor:pointer}
 .loading-page .spinner{border-color:rgba(14,116,144,.3);border-top-color:var(--teal);width:36px;height:36px}
 
 /* MOBILE */
-.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:.5rem 0 env(safe-area-inset-bottom,.5rem);z-index:100;grid-template-columns:repeat(6,1fr)}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:.5rem 0 env(safe-area-inset-bottom,.5rem);z-index:100;grid-template-columns:repeat(5,1fr)}
 .bnav{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.4rem .1rem;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:600;transition:color .2s;min-width:0;min-height:48px;justify-content:center}
 .bnav.active{color:var(--teal)}
 .bnav svg{width:26px;height:26px;flex-shrink:0}
+.bnav{white-space:nowrap}
+.bnav{position:relative}
+.more-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;display:none;align-items:flex-end}
+.more-ov.open{display:flex}
+.more-sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:.6rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.more-sheet .grab{width:38px;height:4px;border-radius:2px;background:#cbd5e1;margin:0 auto .6rem}
+.more-item{display:flex;align-items:center;gap:.85rem;padding:.85rem .5rem;border-radius:12px;font-size:1rem;font-weight:600;color:var(--text);cursor:pointer}
+.more-item:active{background:#f1f5f9}
+.more-item svg{width:22px;height:22px;color:var(--teal)}
 
 @media(max-width:768px){
   .sidebar{display:none}
@@ -529,10 +552,10 @@ button.tc-pill{cursor:pointer}
   <!-- Bottom Nav Mobile -->
   <nav class="bottom-nav">
     <div class="bnav active" onclick="navigate('home')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>Home
     </div>
     <div class="bnav" onclick="navigate('trips')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Trips
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M9.3 17h5.4"/></svg>Trips
     </div>
     <div class="bnav" onclick="navigate('calendar')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cal
@@ -540,21 +563,18 @@ button.tc-pill{cursor:pointer}
     <div class="bnav" onclick="navigate('expenses')">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Expense
     </div>
-    <div class="bnav" onclick="navigate('report')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Report
-    </div>
-    <div class="bnav" id="bnav-admin" style="display:none" onclick="navigate('admin')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      Admin
-    </div>
-    <div class="bnav" onclick="navigate('settings')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06-.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings
-    </div>
-    <div class="bnav" id="bnav-admin" style="display:none" onclick="navigate('admin')">
-      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      Admin
+    <div class="bnav" id="bnav-more" onclick="openMoreSheet()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>More
     </div>
   </nav>
+  <div class="more-ov" id="more-ov" onclick="if(event.target===this)closeMoreSheet()">
+    <div class="more-sheet">
+      <div class="grab"></div>
+      <div class="more-item" onclick="moreGo('report')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Report</div>
+      <div class="more-item" id="more-admin" style="display:none" onclick="moreGo('admin')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Admin</div>
+      <div class="more-item" onclick="moreGo('settings')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</div>
+    </div>
+  </div>
 
   <main class="main-content">
 
@@ -618,22 +638,24 @@ button.tc-pill{cursor:pointer}
 
     <!-- CALENDAR PAGE -->
     <div id="page-calendar" class="page">
-      <div class="page-header">
-        <h1>Calendar</h1>
-        <p>View your trip schedule</p>
-      </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
-        <div style="display:flex;gap:.75rem;font-size:.85rem;color:var(--muted);align-items:center">
-          <span style="display:flex;gap:.3rem;align-items:center"><span class="dot dot-trip" style="width:10px;height:10px"></span>Trip</span>
-          <span style="display:flex;gap:.3rem;align-items:center"><span class="dot dot-busy" style="width:10px;height:10px"></span>Busy</span>
+      <div class="page-header" style="justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1rem">
+        <div>
+          <h1 style="font-size:1.5rem;line-height:1.15">Calendar</h1>
+          <p style="margin-top:.15rem">Trip &amp; availability schedule</p>
         </div>
-        <button onclick="calGoToday()" style="font-size:.75rem;padding:.3rem .75rem;border:1.5px solid var(--teal);border-radius:14px;background:transparent;color:var(--teal);cursor:pointer;font-weight:600">Today</button>
+        <button onclick="calGoToday()" style="font-size:.875rem;padding:.4rem 1rem;border:1px solid #0D7C86;border-radius:999px;background:transparent;color:#0D7C86;cursor:pointer;font-weight:500;font-family:inherit">Today</button>
       </div>
-      <div class="card">
-        <div class="cal-month-nav">
-          <button class="btn-nav" onclick="calPrev()">&#8249;</button>
-          <h2 id="cal-month-label"></h2>
-          <button class="btn-nav" onclick="calNext()">&#8250;</button>
+      <div class="cal-card">
+        <div class="cal-top">
+          <div class="cal-month-nav">
+            <button class="btn-nav" onclick="calPrev()" aria-label="Previous month">&#8249;</button>
+            <h2 id="cal-month-label"></h2>
+            <button class="btn-nav" onclick="calNext()" aria-label="Next month">&#8250;</button>
+          </div>
+          <div class="cal-legend">
+            <span><i style="background:#0D7C86"></i>Trip</span>
+            <span><i style="background:#EF4444"></i>Busy</span>
+          </div>
         </div>
         <div class="cal-header-row">
           <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div>
@@ -642,9 +664,9 @@ button.tc-pill{cursor:pointer}
         <div class="cal-grid" id="cal-grid"></div>
       </div>
       <div class="cal-detail" id="cal-detail" style="display:none">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-          <h3 id="cal-detail-date" style="font-size:.95rem;font-weight:700"></h3>
-          <button class="btn-sm primary" onclick="openBusyModal()">+ Busy Time</button>
+        <div class="cd-head">
+          <div><h3 id="cal-detail-date"></h3><small id="cal-detail-sub"></small></div>
+          <button class="cd-add" onclick="openBusyModal()">+ Busy Time</button>
         </div>
         <div id="cal-busy-list"></div>
         <div id="cal-trips-list"></div>
@@ -1784,7 +1806,7 @@ async function initApp(user) {
     showApp();
     try { await withTimeout(loadAll(), 10000, 'loadAll'); } catch(e) { console.warn('loadAll error:', e); }
     document.getElementById('nav-admin').style.display = 'flex';
-    document.getElementById('bnav-admin').style.display = 'flex';
+    document.getElementById('more-admin').style.display = 'flex';
     try {
       const { data: newUsers } = await withTimeout(sb.from('profiles')
         .select('id')
@@ -2062,11 +2084,17 @@ async function doLogout() {
 }
 
 // ── NAVIGATION ─────────────────────────────────────────────────────────────
+const MORE_PAGES = ['report','admin','settings','subscription','favorites-customers','favorites-locations'];
+function openMoreSheet() { document.getElementById('more-ov').classList.add('open'); }
+function closeMoreSheet() { document.getElementById('more-ov').classList.remove('open'); }
+function moreGo(page) { closeMoreSheet(); navigate(page); }
 function navigate(page) {
+  closeMoreSheet();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item,.bnav').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
   document.querySelectorAll(`[onclick="navigate('${page}')"]`).forEach(n => n.classList.add('active'));
+  document.getElementById('bnav-more')?.classList.toggle('active', MORE_PAGES.includes(page));
   // Push history so Android back button returns to previous page
   history.pushState({ page }, '');
   if (page === 'calendar') {
@@ -2550,7 +2578,7 @@ function getUserStatus(p) {
 
 function updateAdminBadge(count) {
   const sidebar = document.getElementById('nav-admin');
-  const bnav = document.getElementById('bnav-admin');
+  const bnav = document.getElementById('bnav-more');
   if (sidebar) {
     const badge = sidebar.querySelector('.admin-badge');
     if (badge) badge.outerHTML = `<span class="admin-badge">ADMIN</span>${count > 0 ? `<span style="background:#ef4444;color:#fff;font-size:.6rem;font-weight:700;padding:.1rem .35rem;border-radius:10px;margin-left:.25rem">${count}</span>` : ''}`;
@@ -4308,11 +4336,12 @@ function renderCalendar() {
     const li = lunarInfo(y, m+1, d);
     const st = getSolarTerm(y, m+1, d);
     const ph = getMYHoliday(y, m+1, d);
+    const lunarTxt = li ? (st ? `${li.text}/${st}` : li.text) : (st || '');
+    const hl = (li && li.isFirst) || st;
     html += `<div class="cal-day${isToday?' today':''}${isSel?' selected':''}${ph?' ph-day':''}" onclick="selectCalDay('${key}')">
       <div class="cal-day-num">${d}</div>
-      ${li ? `<div class="cal-lunar${li.isFirst?' lunar-first':''}">${li.text}</div>` : ''}
-      ${st ? `<div class="cal-lunar solar-term">${st}</div>` : ''}
-      ${ph ? `<div class="cal-lunar ph">${ph}</div>` : ''}
+      ${lunarTxt ? `<div class="cal-lunar${hl?' hl':''}">${lunarTxt}</div>` : ''}
+      ${ph ? `<div class="cal-ph" title="${ph}">${ph}</div>` : ''}
       <div class="cal-dot">
         ${tArr.slice(0,3).map(() => '<span class="dot dot-trip"></span>').join('')}
         ${bArr.slice(0,2).map(() => '<span class="dot dot-busy"></span>').join('')}
@@ -4337,34 +4366,46 @@ function selectCalDay(key) {
 function showCalDetail(key) {
   const d = new Date(key + 'T00:00:00');
   document.getElementById('cal-detail').style.display = 'block';
-  document.getElementById('cal-detail-date').textContent = d.toLocaleDateString('en-MY', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('cal-detail-date').textContent = d.toLocaleDateString('en-MY', {weekday:'short', day:'numeric', month:'short', year:'numeric'}).replace(/^(\w+)\s/, '$1, ');
+  const isToday = key === getMYTDate();
+  const phName = getMYHoliday(d.getFullYear(), d.getMonth()+1, d.getDate());
+  document.getElementById('cal-detail-sub').textContent = (isToday ? "Today's Schedule" : 'Schedule') + (phName ? ' · ' + phName : '');
   // Busy times
   const bArr = busyTimes.filter(b => b.date === key);
+  const ico = {
+    clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    edit: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    del: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+  };
   document.getElementById('cal-busy-list').innerHTML = bArr.length
-    ? `<div style="font-size:.8rem;font-weight:600;color:var(--danger);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem">Busy Times</div>`
-      + bArr.map(b => `<div class="busy-chip">
-        <div><div class="time">${b.start_time.slice(0,5)} – ${b.end_time.slice(0,5)}</div>${b.reason ? `<div class="reason">${b.reason}</div>` : ''}</div>
-        <div class="busy-actions">
-          <button class="btn-icon" onclick="editBusy('${b.id}')" title="Edit">✏️</button>
-          <button class="btn-icon" onclick="deleteBusy('${b.id}')" title="Delete">🗑️</button>
+    ? `<div class="cd-lbl" style="color:#EF4444">Busy Times</div>`
+      + bArr.map(b => {
+        const full = b.start_time.slice(0,5) === '00:00' && b.end_time.slice(0,5) === '23:59';
+        const note = b.reason || (full ? 'Full day busy block' : '');
+        return `<div class="busy-chip">
+        <div><div class="time">${ico.clock}${b.start_time.slice(0,5)} – ${b.end_time.slice(0,5)}</div>${note ? `<div class="reason">${note}</div>` : ''}</div>
+        <div class="busy-actions" style="display:flex;gap:.9rem;align-items:center">
+          <button class="btn-icon" onclick="editBusy('${b.id}')" title="Edit" style="background:none;border:none;cursor:pointer;padding:.2rem;display:flex">${ico.edit}</button>
+          <button class="btn-icon" onclick="deleteBusy('${b.id}')" title="Delete" style="background:none;border:none;cursor:pointer;padding:.2rem;display:flex">${ico.del}</button>
         </div>
-      </div>`).join('')
+      </div>`; }).join('')
     : '';
-  // Trips
+  // Trips & events
   const tArr = trips.filter(t => t.date === key && !t.cancelled);
-  document.getElementById('cal-trips-list').innerHTML = tArr.length
-    ? `<div style="font-size:.8rem;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin:${bArr.length ? '.75rem' : '0'} 0 .4rem">Trips</div>`
-      + tArr.map(t => `<div onclick="editTrip('${t.id}')" style="background:#f0fdff;border:1px solid #a5f3fc;border-radius:var(--radius-sm);padding:.625rem .875rem;margin-bottom:.375rem;cursor:pointer;transition:box-shadow .15s" onmouseenter="this.style.boxShadow='0 2px 8px rgba(0,0,0,.1)'" onmouseleave="this.style.boxShadow='none'">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span style="font-weight:600;font-size:.875rem">${t.time.slice(0,5)} — ${t.guest_name || 'Guest'}</span>
-          <div style="display:flex;align-items:center;gap:.5rem">
-            <span style="font-weight:700;color:var(--teal)">RM ${parseFloat(t.charge||0).toFixed(2)}</span>
-            <span style="font-size:.7rem;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:.1rem .35rem">Edit</span>
-          </div>
+  const lbl = `<div class="cd-lbl" style="color:#64748b;margin-top:${bArr.length ? '1rem' : '0'}">Trips &amp; Events</div>`;
+  document.getElementById('cal-trips-list').innerHTML = lbl + (tArr.length
+    ? tArr.map(t => `<div onclick="editTrip('${t.id}')" style="background:#f0fdff;border:1px solid #a5f3fc;border-radius:12px;padding:.6rem .85rem;margin-bottom:.4rem;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+          <span style="font-weight:600;font-size:.9rem">${t.time.slice(0,5)} — ${t.guest_name || 'Guest'}</span>
+          <span style="font-weight:700;color:#0D7C86;white-space:nowrap">RM ${parseFloat(t.charge||0).toFixed(2)}</span>
         </div>
         <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">${t.pickup_locations} → ${t.dropoff_locations}</div>
       </div>`).join('')
-    : '';
+    : `<div class="cd-empty"><span>No trips scheduled${isToday ? ' for today' : ''}</span><button class="cd-plus" onclick="calAddTrip()" title="Add trip">+</button></div>`);
+}
+function calAddTrip() {
+  openTripModal();
+  if (calSelected) document.getElementById('t-date').value = calSelected;
 }
 function openBusyModal(busy = null) {
   if (guardReadOnly()) return;
