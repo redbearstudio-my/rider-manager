@@ -3561,7 +3561,7 @@ function pickSavedLocation(id, targetInputId) {
   const l = savedLocations.find(l => l.id === id);
   if (!l) return;
   const input = document.getElementById(targetInputId);
-  if (input) input.value = l.address;
+  if (input) { input.value = l.address; syncReturnLocs(); }
   closeModal('pick-location-modal');
 }
 
@@ -3615,6 +3615,20 @@ function showPickerModal(id, title, bodyHtml) {
 
 
 // ── TRIP TYPE ──────────────────────────────────────────────────────────────
+function syncReturnLocs() {
+  if (document.getElementById('t-trip-type').value !== 'two_way') return;
+  if (document.getElementById('trip-id-edit').value || window._retDirty) return;
+  document.getElementById('t-return-pickup').value = getLocFields('t-dropoff-list');
+  document.getElementById('t-return-dropoff').value = getLocFields('t-pickup-list');
+}
+['t-pickup-list','t-dropoff-list'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', syncReturnLocs);
+  el.addEventListener('click', () => setTimeout(syncReturnLocs, 0));
+});
+['t-return-pickup','t-return-dropoff'].forEach(id =>
+  document.getElementById(id).addEventListener('input', e => { if (e.isTrusted) window._retDirty = true; }));
+
 function setTripType(type) {
   document.getElementById('t-trip-type').value = type;
   ['one_way','two_way','hourly'].forEach(t => {
@@ -3645,6 +3659,7 @@ function setTripType(type) {
       // Pre-fill reversed pickup/dropoff
       const pickup = getLocFields('t-pickup-list');
       const dropoff = getLocFields('t-dropoff-list');
+      window._retDirty = false;
       document.getElementById('t-return-pickup').value = dropoff;
       document.getElementById('t-return-dropoff').value = pickup;
     }
@@ -3824,6 +3839,7 @@ function parseTripText(text) {
 
 function openTripModal(trip = null) {
   if (guardReadOnly()) return;
+  window._retDirty = false;
   const isEdit = !!trip;
   document.getElementById('trip-modal-title').textContent = isEdit ? 'Edit Trip' : 'New Trip';
   document.getElementById('trip-id-edit').value = isEdit ? trip.id : '';
