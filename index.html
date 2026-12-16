@@ -417,6 +417,10 @@ button.tc-pill{cursor:pointer}
 .toast.error{background:#991b1b}
 
 /* ── NEW TRIP MODAL (compact) ── */
+.tm .loc-row input{min-width:0;padding-left:.6rem;padding-right:.4rem}
+.tm .loc-row .loc-num{min-width:12px}
+.tm .loc-row{gap:.25rem}
+.tm .loc-row button{flex-shrink:0}
 .tm{max-height:94vh}
 .tm .modal-header{padding:.8rem 1rem}
 .tm .modal-header h2{font-size:1.1rem}
@@ -460,19 +464,12 @@ button.tc-pill{cursor:pointer}
 .tm-route{margin:.75rem 0}
 .tm-pt{position:relative;padding-left:1.7rem}
 .tm-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.25rem;line-height:1rem}
-.tm-pt::before{content:'';position:absolute;left:.15rem;top:2.05rem;width:.8rem;height:.8rem;border-radius:50%}
+.tm-pt::before{content:'';position:absolute;left:0;top:2.1rem;width:.7rem;height:.7rem;border-radius:50%}
 .tm-pt.pick::before{background:#16A34A;box-shadow:0 0 0 3px #dcfce7}
 .tm-pt.drop::before{background:#EF4444;box-shadow:0 0 0 3px #fee2e2}
-.tm-pt.pick::after{content:'';position:absolute;left:.55rem;top:2.75rem;bottom:0;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
-.tm-pt.drop::after{content:'';position:absolute;left:.55rem;top:0;height:1.95rem;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tm-pt.pick::after{content:'';position:absolute;left:.35rem;top:2.75rem;bottom:0;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tm-pt.drop::after{content:'';position:absolute;left:.35rem;top:0;height:1.95rem;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
 .tm-stops{display:flex;align-items:center;gap:.5rem;margin-top:.1rem}
-.tm .loc-row{margin-bottom:.4rem;gap:.3rem}
-.tm .loc-num{display:none}
-.tm .loc-field{position:relative;flex:1;min-width:0}
-.tm .loc-field input{width:100%;height:40px;padding:0 2rem 0 2.15rem;border:1.5px solid var(--border);border-radius:10px;font-size:.875rem;box-sizing:border-box}
-.tm .loc-field .loc-pin{position:absolute;left:.3rem;top:50%;transform:translateY(-50%);width:28px;height:28px;padding:0;border:none;background:transparent;color:#0D7C86;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.tm .loc-field .btn-remove{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border:none;background:transparent;color:#94a3b8;font-size:.8rem;border-radius:50%}
-.tm .loc-row .btn-move{width:30px;height:40px;padding:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:.9rem;font-weight:700;cursor:pointer}
 .tm .toggle-row{padding:.7rem 0 .1rem;border-bottom:none}
 .tm .modal-footer{position:sticky;bottom:0;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px))}
 .tm .modal-footer .btn-cancel{background:#f1f5f9;border-color:#f1f5f9;color:#475569;border-radius:10px;padding:.7rem;font-weight:600}
@@ -1221,16 +1218,14 @@ button.tc-pill{cursor:pointer}
 
         <div class="tm-route">
           <div class="tm-pt pick">
-            <div class="tm-lbl">Pickup Location *</div>
+            <div class="tm-lbl">Pickup Locations *</div>
             <div id="t-pickup-list"></div>
+            <button type="button" class="loc-add-btn" onclick="addLocField('t-pickup-list')">+ Add Pickup Location</button>
           </div>
           <div class="tm-pt drop">
-            <div class="tm-lbl">Dropoff Location *</div>
+            <div class="tm-lbl">Dropoff Locations *</div>
             <div id="t-dropoff-list"></div>
-            <div class="tm-stops">
-              <button type="button" class="loc-add-btn tm-pill" onclick="addLocField('t-dropoff-list')">+ Add stop</button>
-              <button type="button" class="loc-add-btn tm-link" onclick="addLocField('t-pickup-list')">+ Add pickup</button>
-            </div>
+            <button type="button" class="loc-add-btn" onclick="addLocField('t-dropoff-list')">+ Add Dropoff Location</button>
           </div>
         </div>
 
@@ -3319,13 +3314,11 @@ function addLocField(containerId, value = '') {
   row.className = 'loc-row';
   const inputId = `${containerId}-input-${Date.now()}-${Math.floor(Math.random()*1000)}`;
   row.innerHTML = `<span class="loc-num">${index}</span>
-    <div class="loc-field">
-      <button type="button" class="loc-pin" onclick="openPickLocationModal('${inputId}')" title="Pick saved location"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-      <input type="text" id="${inputId}" placeholder="Enter address" value="${value.replace(/"/g,'&quot;')}">
-      <button type="button" class="btn-remove" onclick="removeLocField(this)" title="Clear / remove">✕</button>
-    </div>
-    <button type="button" class="btn-move btn-move-up" onclick="moveLocField(this,-1)" title="Move up">↑</button>
-    <button type="button" class="btn-move btn-move-down" onclick="moveLocField(this,1)" title="Move down">↓</button>`;
+    <input type="text" id="${inputId}" placeholder="Enter address" value="${value.replace(/"/g,'&quot;')}">
+    <button type="button" onclick="openPickLocationModal('${inputId}')" title="Pick saved location" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;padding:.32rem .5rem;display:flex;align-items:center"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--teal)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+    <button type="button" class="btn-move btn-move-up" onclick="moveLocField(this,-1)" title="Move up" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.95rem;font-weight:700;padding:.35rem .55rem;line-height:1">↑</button>
+    <button type="button" class="btn-move btn-move-down" onclick="moveLocField(this,1)" title="Move down" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.95rem;font-weight:700;padding:.35rem .55rem;line-height:1">↓</button>
+    <button type="button" class="btn-remove" onclick="removeLocField(this)" title="Remove">✕</button>`;
   container.appendChild(row);
   renumberLocs(container);
 }
