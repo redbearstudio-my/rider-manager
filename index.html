@@ -417,6 +417,12 @@ button.tc-pill{cursor:pointer}
 .toast.error{background:#991b1b}
 
 /* ── NEW TRIP MODAL (compact) ── */
+.tm-charge{order:1;grid-column:1/-1}
+.tm-paxt{order:2}
+.tm-lugt{order:3}
+#pax-section{order:4}
+#lug-section{order:5}
+.tm-stat{order:6;grid-column:1/-1}
 .tm .loc-row input{min-width:0;padding-left:.6rem;padding-right:.4rem}
 .tm .loc-row .loc-num{min-width:12px}
 .tm .loc-row{gap:.25rem}
@@ -1279,8 +1285,8 @@ button.tc-pill{cursor:pointer}
 
 
         <div class="tm-grid2">
-          <div class="tm-f"><label>Charge (RM) *</label><input type="number" id="t-charge" min="0" step="0.01" placeholder="0.00"></div>
-          <div class="tm-f"><label>Passengers</label>
+          <div class="tm-f tm-charge"><label>Charge (RM) *</label><input type="number" id="t-charge" min="0" step="0.01" placeholder="0.00"></div>
+          <div class="tm-f tm-paxt"><label>Passengers</label>
             <button type="button" class="tm-sel" onclick="toggleSection('pax-section','pax-chevron')"><span id="pax-summary">1A</span><span id="pax-chevron" style="display:inline-block;font-size:.8rem;transition:transform .2s;color:var(--muted)">▾</span></button>
           </div>
         <div id="pax-section" style="display:none;grid-column:1/-1">
@@ -1304,10 +1310,10 @@ button.tc-pill{cursor:pointer}
           </div>
         </div>
 
-          <div class="tm-f"><label>Luggage</label>
+          <div class="tm-f tm-lugt"><label>Luggage</label>
             <button type="button" class="tm-sel" onclick="toggleSection('lug-section','lug-chevron')"><span id="lug-summary">None</span><span id="lug-chevron" style="display:inline-block;font-size:.8rem;transition:transform .2s;color:var(--muted)">▾</span></button>
           </div>
-          <div class="tm-f"><label>Status</label>
+          <div class="tm-f tm-stat"><label>Status</label>
             <select id="t-status">
               <option value="pending">Pending</option>
               <option value="completed">Completed</option>
