@@ -172,6 +172,56 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .trip-meta span{display:flex;align-items:center;gap:.25rem}
 .trip-charge{font-size:1.1rem;font-weight:700;color:var(--teal);margin-top:.5rem}
 .trip-actions{display:flex;flex-direction:column;gap:.375rem;margin-top:.875rem;padding-top:.875rem;border-top:1px solid var(--border)}
+/* ── TRIP CARD (revamp) ── */
+.tc{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1rem;margin-bottom:.875rem;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.tc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+.tc-date{font-size:.85rem;color:var(--muted);font-weight:500;padding-top:.25rem}
+.tc-status{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.tc-title{font-size:1.2rem;font-weight:700;margin:.35rem 0 .4rem;word-break:break-word}
+.tc-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.tc-tag{display:inline-flex;align-items:center;gap:.2rem;padding:.2rem .65rem;border-radius:20px;font-size:.78rem;font-weight:700}
+.tc-tag.two{background:#0D7C86;color:#fff}
+.tc-tag.first{background:#dcfce7;color:#166534}
+.tc-tag.ret{background:#fef3c7;color:#92400e}
+.tc-tag.hour{background:#f3e8ff;color:#6b21a8}
+.tc-cust{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.7rem;font-size:.95rem}
+.tc-cust b{font-weight:700}
+.tc-cust-btns{display:flex;gap:.4rem;align-items:center;flex-shrink:0}
+.tc-wa{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .8rem;background:#22c55e;color:#fff;border-radius:10px;font-size:.82rem;font-weight:700;text-decoration:none}
+.tc-call{display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:1.5px solid var(--border);border-radius:10px;color:var(--muted);text-decoration:none;background:#fff}
+.tc-route{background:#f1f5f9;border-radius:14px;padding:.35rem .85rem;margin:.75rem 0}
+.tc-stop{display:flex;align-items:center;gap:.7rem;padding:.55rem 0}
+.tc-ico{width:20px;flex-shrink:0;align-self:stretch;margin:-.55rem 0;display:flex;align-items:center;justify-content:center;position:relative}
+.tc-ico i{display:block;width:13px;height:13px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 3px #dcfce7;position:relative;z-index:1}
+.tc-ico span{font-size:1rem;line-height:1;position:relative;z-index:1}
+.tc-stop:not(:last-child) .tc-ico::after{content:'';position:absolute;left:50%;top:calc(50% + 10px);bottom:0;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tc-stop+.tc-stop .tc-ico::before{content:'';position:absolute;left:50%;top:0;height:calc(50% - 10px);border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tc-loc{flex:1;min-width:0}
+.tc-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tc-addr{font-size:1.05rem;font-weight:700;word-break:break-word}
+.tc-waze{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .75rem;background:#33ccff;color:#fff;border-radius:10px;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.tc-ret{border:1px solid var(--border);border-radius:14px;padding:.7rem .85rem;margin-bottom:.75rem}
+.tc-ret-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem;gap:.5rem}
+.tc-ret-h span{display:flex;align-items:center;gap:.4rem}
+.tc-ret-r{color:var(--muted);margin-top:.2rem;font-size:.92rem}
+.tc-ret-f{color:#0D7C86;font-weight:700;margin-top:.2rem}
+.tc-sum{display:flex;justify-content:space-between;align-items:flex-end;gap:.75rem;margin-bottom:.75rem}
+.tc-pills{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+.tc-pill{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;background:#f1f5f9;border-radius:10px;font-size:.82rem;color:#475569;border:none;font-family:inherit}
+button.tc-pill{cursor:pointer}
+.tc-fare{text-align:right;flex-shrink:0}
+.tc-fare b{display:block;font-size:1.5rem;font-weight:800;color:#0D7C86;line-height:1.1}
+.tc-fare small{font-size:.7rem;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tc-note{display:none;font-size:.85rem;color:var(--muted);background:#f8fafc;border-radius:10px;padding:.5rem .7rem;margin-bottom:.75rem;white-space:pre-wrap}
+.tc-note.open{display:block}
+.tc-reason{font-size:.82rem;color:var(--danger);margin-bottom:.75rem}
+.tc-acts{display:grid;gap:.5rem}
+.tc-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.5rem}
+.tc-btn{display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.65rem .4rem;border-radius:12px;font-family:inherit;font-size:.88rem;font-weight:700;border:1.5px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+.tc-btn.pri{background:#0D7C86;border-color:#0D7C86;color:#fff}
+.tc-btn.amb{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.tc-btn.dng{background:#fef2f2;border-color:#fecaca;color:#dc2626}
+
 .btn-sm{padding:.4rem .875rem;border-radius:6px;font-size:.8rem;font-weight:500;cursor:pointer;border:1px solid var(--border);background:#fff;font-family:inherit;transition:all .2s}
 .btn-sm:hover{background:#f1f5f9}
 .btn-sm.danger{color:var(--danger);border-color:#fca5a5}
@@ -3011,97 +3061,101 @@ function renderTrips() {
 function tripCard(t) {
   const d = new Date(t.date + 'T00:00:00');
   const dateStr = d.toLocaleDateString('en-MY', {day:'numeric', month:'short', year:'numeric'});
-  const pax = `${t.adults || 0}A${t.kids > 0 ? ', ' + t.kids + 'K' : ''}`;
-  const lug = [t.big_luggage > 0 ? t.big_luggage+'B' : '', t.medium_luggage > 0 ? t.medium_luggage+'M' : '', t.small_luggage > 0 ? t.small_luggage+'S' : ''].filter(Boolean).join(', ');
-  const pickups = (t.pickup_locations || '').split('|').map(s => s.trim()).filter(Boolean);
-  const dropoffs = (t.dropoff_locations || '').split('|').map(s => s.trim()).filter(Boolean);
+  const pickups = (t.pickup_locations || '').split('|').map(x => x.trim()).filter(Boolean);
+  const dropoffs = (t.dropoff_locations || '').split('|').map(x => x.trim()).filter(Boolean);
   const statusBadge = t.cancelled ? '<span class="badge badge-cancelled">Cancelled</span>' :
     t.status === 'completed' ? '<span class="badge badge-completed">Completed</span>' :
     '<span class="badge badge-pending">Pending</span>';
   const payBadge = t.paid ? '<span class="badge badge-paid">Paid</span>' : '<span class="badge badge-unpaid">Unpaid</span>';
+  const paxN = (t.adults || 0) + (t.kids || 0);
+  const paxDetail = `${t.adults || 0}A${t.kids > 0 ? ', ' + t.kids + 'K' : ''}`;
+  const lug = [t.big_luggage > 0 ? t.big_luggage+'B' : '', t.medium_luggage > 0 ? t.medium_luggage+'M' : '', t.small_luggage > 0 ? t.small_luggage+'S' : ''].filter(Boolean).join(', ');
+  const cleanNotes = (t.notes || '').replace(/\[linked:[^\]]+\]\s*·?\s*/g,'').replace(/Return trip\s*·?\s*/g,'').replace(/[\s·]+$/,'').trim();
 
-  // Return trip badge
+  // Tags under the title
   const linkedId = getLinkedTripId(t);
-  const returnBadge = isReturnTrip(t)
-    ? '<span style="font-size:.7rem;background:#fef3c7;color:#92400e;padding:.1rem .45rem;border-radius:10px;font-weight:700;margin-left:.25rem">↩ Return</span>'
-    : (isOutboundTrip(t) ? '<span style="font-size:.7rem;background:#dcfce7;color:#166534;padding:.1rem .45rem;border-radius:10px;font-weight:700;margin-left:.25rem">1st Trip ↗</span>' : '');
+  const tags = [
+    t.trip_type === 'two_way' ? '<span class="tc-tag two">⇄ Two Way</span>' : '',
+    isReturnTrip(t) ? '<span class="tc-tag ret">↩ Return</span>' : (isOutboundTrip(t) ? '<span class="tc-tag first">1st Trip ↗</span>' : ''),
+    t.trip_type === 'hourly' ? `<span class="tc-tag hour">⏱ Hourly${t.hourly_rate ? ' RM'+t.hourly_rate+'/h' : ''}</span>` : '',
+  ].join('');
 
-  // Linked trip summary (shown on outbound trip card)
-  let linkedSummary = '';
+  // Customer + quick contact
+  const custRows = (t.guest_contact || '').split(' | ').filter(Boolean).map(contact => {
+    let n = contact.replace(/[^0-9]/g,'');
+    if (n.startsWith('0')) n = '6' + n;
+    else if (!n.startsWith('60')) n = '60' + n;
+    return `<div class="tc-cust"><span>Customer: <b>${contact}</b></span>
+      <div class="tc-cust-btns">
+        <a class="tc-wa" href="https://wa.me/${n}" target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.547 5.874L.057 23.5l5.797-1.52A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.713.974.99-3.626-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>WhatsApp</a>
+        <a class="tc-call" href="tel:+${n}" title="Call"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div></div>`;
+  }).join('');
+
+  // Route box: pickups then dropoffs, Waze pill on the right of each stop
+  const wazeBtn = loc => `<a class="tc-waze" href="https://waze.com/ul?q=${encodeURIComponent(loc)}&navigate=yes" target="_blank" title="Open in Waze"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Waze ↗</a>`;
+  const stop = (loc, label, icon) => `<div class="tc-stop"><div class="tc-ico">${icon}</div><div class="tc-loc"><div class="tc-lbl">${label}</div><div class="tc-addr">${loc}</div></div>${wazeBtn(loc)}</div>`;
+  const dot = '<i></i>', flag = '<span>🏁</span>';
+  const stops = [
+    ...(pickups.length ? pickups : ['—']).map(l => l === '—' ? `<div class="tc-stop"><div class="tc-ico">${dot}</div><div class="tc-loc"><div class="tc-lbl">Pickup</div><div class="tc-addr">—</div></div></div>` : stop(l, 'Pickup', dot)),
+    ...(dropoffs.length ? dropoffs : ['—']).map(l => l === '—' ? `<div class="tc-stop"><div class="tc-ico">${flag}</div><div class="tc-loc"><div class="tc-lbl">Dropoff</div><div class="tc-addr">—</div></div></div>` : stop(l, 'Dropoff', flag)),
+  ].join('');
+
+  // Linked return trip sub-card (outbound only)
+  let returnCard = '';
   if (isOutboundTrip(t) && linkedId) {
     const linked = trips.find(x => x.id === linkedId);
     if (linked) {
-      const ld = new Date(linked.date + 'T00:00:00');
-      const ldStr = ld.toLocaleDateString('en-MY', {day:'numeric', month:'short'});
-      const lPickup = (linked.pickup_locations || '').split('|')[0]?.trim() || '—';
-      const lDropoff = (linked.dropoff_locations || '').split('|')[0]?.trim() || '—';
-      linkedSummary = `<div style="margin:.5rem 0 0;padding:.45rem .6rem;background:var(--bg);border:1px dashed var(--border);border-radius:8px;font-size:.78rem;color:var(--muted)">
-        <div style="font-weight:600;color:var(--text);margin-bottom:.2rem">↩ Return: ${ldStr} ${linked.time?.slice(0,5)||''}</div>
-        <div>${lPickup} → ${lDropoff}</div>
-        <div style="color:var(--teal);font-weight:600;margin-top:.15rem">RM ${parseFloat(linked.charge||0).toFixed(2)}</div>
+      const ldStr = new Date(linked.date + 'T00:00:00').toLocaleDateString('en-MY', {day:'numeric', month:'short'});
+      const lp = (linked.pickup_locations || '').split('|').map(x => x.trim()).filter(Boolean).join(', ') || '—';
+      const ld = (linked.dropoff_locations || '').split('|').map(x => x.trim()).filter(Boolean).join(', ') || '—';
+      returnCard = `<div class="tc-ret">
+        <div class="tc-ret-h"><span>⇄ Return Trip: ${ldStr} ${(linked.time || '').slice(0,5)}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:var(--muted)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="tc-ret-r">${lp} → ${ld}</div>
+        <div class="tc-ret-f">RM ${parseFloat(linked.charge || 0).toFixed(2)}</div>
       </div>`;
     }
   }
-  const actions = isReadOnly ? '' : `
-    <div style="display:flex;gap:.375rem;margin-bottom:.375rem;flex-wrap:wrap">
-      <button class="btn-sm" onclick="editTrip('${t.id}')">Edit</button>
-      ${!t.cancelled ? `<button class="btn-sm danger" onclick="openCancelModal('${t.id}')">Cancel</button>` : ''}
-      <button class="btn-sm danger" onclick="deleteTrip('${t.id}')">Delete</button>
+
+  const noteBtn = cleanNotes ? `<button type="button" class="tc-pill" onclick="this.closest('.tc').querySelector('.tc-note').classList.toggle('open')">📝 1 note added</button>` : '';
+  const actions = isReadOnly ? '' : `<div class="tc-acts">
+    <div class="tc-row">
+      ${!t.cancelled ? `<button class="tc-btn pri" onclick="markComplete('${t.id}')">✓ Complete Trip</button>` : ''}
+      ${!t.paid && !t.cancelled ? `<button class="tc-btn amb" onclick="markPaid('${t.id}')">💰 Mark Paid</button>` : ''}
     </div>
-    <div style="display:flex;gap:.375rem;flex-wrap:wrap">
-      ${!t.cancelled ? `<button class="btn-sm" onclick="markComplete('${t.id}')">✓ Complete</button>` : ''}
-      ${!t.paid && !t.cancelled ? `<button class="btn-sm" onclick="markPaid('${t.id}')">💰 Mark Paid</button>` : ''}
-      <button class="btn-sm" onclick="openReceiptModal('${t.id}')">🧾 Receipt</button>
-      ${t.guest_name ? `<button class="btn-sm" onclick="saveTripGuestAsFavorite('${t.id}')">📇 Save Customer</button>` : ''}
+    <div class="tc-row">
+      <button class="tc-btn" onclick="openReceiptModal('${t.id}')">🧾 Receipt</button>
+      ${t.guest_name ? `<button class="tc-btn" onclick="saveTripGuestAsFavorite('${t.id}')">👥 Save Customer</button>` : ''}
     </div>
-  `;
-  return `<div class="trip-card">
-    <div class="trip-card-header">
-      <div>
-        <div class="trip-date">${dateStr} • ${t.time}</div>
-        <div class="trip-name">${t.guest_name || 'Guest'}</div>
-        ${t.trip_type === 'two_way' ? '<span style="font-size:.7rem;background:#dbeafe;color:#1d4ed8;padding:.1rem .4rem;border-radius:10px;font-weight:600;margin-left:.25rem">↩ Two Way</span>' : ''}
-        ${returnBadge}
-        ${t.trip_type === 'hourly' ? `<span style="font-size:.7rem;background:#f3e8ff;color:#7c3aed;padding:.1rem .4rem;border-radius:10px;font-weight:600;margin-left:.25rem">⏱ Hourly${t.hourly_rate ? ' RM'+t.hourly_rate+'/h' : ''}</span>` : ''}
-        <div style="display:flex;flex-direction:column;gap:.3rem;margin-top:.2rem">
-          ${(t.guest_contact||'').split(' | ').filter(Boolean).map(contact => {
-            let n = contact.replace(/[^0-9]/g,'');
-            if (n.startsWith('0')) n = '6' + n;
-            else if (!n.startsWith('60')) n = '60' + n;
-            return `<div style="display:flex;align-items:center;gap:.5rem">
-              <span class="trip-contact">${contact}</span>
-              <a href="https://wa.me/${n}" target="_blank" style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:#25d366;border-radius:50%;flex-shrink:0;text-decoration:none">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.547 5.874L.057 23.5l5.797-1.52A11.933 11.933 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.713.974.99-3.626-.234-.373A9.818 9.818 0 1112 21.818z"/></svg>
-              </a>
-            </div>`;
-          }).join('')}
-        </div>
+    <div class="tc-row">
+      <button class="tc-btn" onclick="editTrip('${t.id}')">Edit</button>
+      ${!t.cancelled ? `<button class="tc-btn dng" onclick="openCancelModal('${t.id}')">Cancel</button>` : ''}
+      <button class="tc-btn dng" onclick="deleteTrip('${t.id}')">🗑 Delete</button>
+    </div>
+  </div>`;
+
+  return `<div class="tc">
+    <div class="tc-top">
+      <div class="tc-date">${dateStr} • ${t.time}</div>
+      <div class="tc-status">${statusBadge}${payBadge}</div>
+    </div>
+    <div class="tc-title">${t.guest_name || 'Guest'}</div>
+    ${tags ? `<div class="tc-tags">${tags}</div>` : ''}
+    ${custRows}
+    <div class="tc-route">${stops}</div>
+    ${returnCard}
+    <div class="tc-sum">
+      <div class="tc-pills">
+        <span class="tc-pill">👥 ${paxN} Passenger${paxN === 1 ? '' : 's'} (${paxDetail})</span>
+        ${lug ? `<span class="tc-pill">🧳 ${lug}</span>` : ''}
+        ${noteBtn}
       </div>
+      <div class="tc-fare"><b>RM ${parseFloat(t.charge || 0).toFixed(2)}</b><small>TOTAL FARE</small></div>
     </div>
-    <div class="trip-locations">
-      <div>
-        <div class="loc-label">📍 Pickup</div>
-        ${pickups.length ? pickups.map(loc => `<div class="loc-waze-row"><span class="loc-val">${loc}</span><a href="https://waze.com/ul?q=${encodeURIComponent(loc)}&navigate=yes" target="_blank" class="waze-btn" title="Open in Waze">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.54 6.63C19.08 3.24 15.69 1 12 1 6.48 1 2 5.48 2 11c0 2.76 1.12 5.26 2.93 7.07L4 21l3.08-.93C8.42 20.96 10.19 21.5 12 21.5c5.52 0 10-4.48 10-10 0-1.72-.44-3.34-1.46-4.87zM12 20c-1.65 0-3.22-.5-4.53-1.36L7 18.4l-1.87.57.57-1.82-.22-.28A8.46 8.46 0 013.5 11C3.5 6.31 7.31 2.5 12 2.5c3.2 0 6.06 1.79 7.48 4.67C20.4 8.47 20.5 9.72 20.5 11c0 4.69-3.81 9-8.5 9zm4.5-6.5c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-.12-.78.22-1.39.78-1.63 1.07-.1.12-.27.14-.4.05l-.07-.05c-.25-.13-.53-.44-.77-.87-.24-.43-.19-.68.04-.87.22-.19.5-.44.6-.62.1-.17.05-.31-.03-.44-.07-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
-          Waze</a></div>`).join('') : '<div class="loc-val">—</div>'}
-      </div>
-      <div>
-        <div class="loc-label">🏁 Dropoff</div>
-        ${dropoffs.length ? dropoffs.map(loc => `<div class="loc-waze-row"><span class="loc-val">${loc}</span><a href="https://waze.com/ul?q=${encodeURIComponent(loc)}&navigate=yes" target="_blank" class="waze-btn" title="Open in Waze">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.54 6.63C19.08 3.24 15.69 1 12 1 6.48 1 2 5.48 2 11c0 2.76 1.12 5.26 2.93 7.07L4 21l3.08-.93C8.42 20.96 10.19 21.5 12 21.5c5.52 0 10-4.48 10-10 0-1.72-.44-3.34-1.46-4.87zM12 20c-1.65 0-3.22-.5-4.53-1.36L7 18.4l-1.87.57.57-1.82-.22-.28A8.46 8.46 0 013.5 11C3.5 6.31 7.31 2.5 12 2.5c3.2 0 6.06 1.79 7.48 4.67C20.4 8.47 20.5 9.72 20.5 11c0 4.69-3.81 9-8.5 9zm4.5-6.5c-.25-.13-1.47-.73-1.7-.81-.23-.08-.4-.13-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-.12-.78.22-1.39.78-1.63 1.07-.1.12-.27.14-.4.05l-.07-.05c-.25-.13-.53-.44-.77-.87-.24-.43-.19-.68.04-.87.22-.19.5-.44.6-.62.1-.17.05-.31-.03-.44-.07-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.16 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
-          Waze</a></div>`).join('') : '<div class="loc-val">—</div>'}
-      </div>
-    </div>
-    <div class="trip-meta">
-      <span>👥 ${pax}</span>
-      ${lug ? `<span>🧳 ${lug}</span>` : ''}
-    </div>
-    <div class="trip-charge">RM ${parseFloat(t.charge || 0).toFixed(2)}</div>
-    ${linkedSummary}
-    ${t.notes ? `<div style="font-size:.85rem;color:var(--muted);margin-top:.375rem">📝 ${(t.notes).replace(/\[linked:[^\]]+\]\s*·?\s*/g,'').replace(/Return trip\s*·?\s*/g,'').trim()}</div>` : ''}
-    ${t.cancellation_reason ? `<div style="font-size:.8rem;color:var(--danger);margin-top:.375rem">Reason: ${t.cancellation_reason}</div>` : ''}
-    <div class="trip-actions">${actions}</div>
-    <div style="display:flex;gap:.4rem;margin-top:.5rem">${payBadge}${statusBadge}</div>
+    ${cleanNotes ? `<div class="tc-note">${cleanNotes}</div>` : ''}
+    ${t.cancellation_reason ? `<div class="tc-reason">Reason: ${t.cancellation_reason}</div>` : ''}
+    ${actions}
   </div>`;
 }
 
