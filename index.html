@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="version" content="5.0">
-<meta name="theme-color" content="#0e7490">
+<meta name="theme-color" content="#14213d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -501,6 +501,18 @@ button.tc-pill{cursor:pointer}
   .fab{bottom:6rem;right:1rem}
   .stats-row{grid-template-columns:1fr 1fr}
 }
+
+/* ── MOBILE TOP BAR ── */
+.mtopbar{display:none}
+@media(max-width:768px){
+  .mtopbar{display:flex;position:sticky;top:0;z-index:90;align-items:center;justify-content:space-between;gap:.75rem;background:#14213d;color:#fff;margin:-1rem -1rem 1rem -1rem;padding:.7rem 1rem;padding-top:calc(.7rem + env(safe-area-inset-top,0px))}
+  .mtopbar .mt-brand{display:flex;align-items:center;gap:.65rem;min-width:0}
+  .mtopbar .mt-logo{width:38px;height:38px;border-radius:11px;background:#fff;color:#0D7C86;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;flex-shrink:0}
+  .mtopbar .mt-title{font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtopbar .mt-add{display:flex;align-items:center;gap:.35rem;background:#f59e0b;color:#fff;border:none;border-radius:12px;padding:.6rem 1rem;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;flex-shrink:0}
+  .read-only-mode .mtopbar .mt-add{display:none}
+  .trial-banner{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -627,6 +639,12 @@ button.tc-pill{cursor:pointer}
   </div>
 
   <main class="main-content">
+
+    <!-- MOBILE TOP BAR -->
+    <div class="mtopbar">
+      <div class="mt-brand"><div class="mt-logo">R</div><span class="mt-title">Rider Manager</span></div>
+      <button type="button" class="mt-add" onclick="openTripModal()"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Trip</button>
+    </div>
 
     <!-- TRIAL BANNER -->
     <div id="trial-banner" class="trial-banner" style="display:none">
