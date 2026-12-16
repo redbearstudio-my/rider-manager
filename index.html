@@ -143,6 +143,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .stat-card .value{font-size:1.4rem;font-weight:700}
 .stat-card.accent{border-color:var(--teal);background:#f0fdff}
 .stat-card.accent .value{color:var(--teal)}
+/* ── HOME KPI (revamp) ── */
+.home-date-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .85rem;border:1.5px solid var(--border);border-radius:20px;background:#f1f5f9;color:#475569;font-size:.85rem;font-weight:500;white-space:nowrap;flex-shrink:0}
+.kpi-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;border:2px solid #0D7C86;border-radius:20px;padding:1.1rem 1.2rem;margin-bottom:.75rem;background:linear-gradient(135deg,#e6f7f8 0%,#f3fcfd 100%)}
+.kpi-label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi-big{font-size:2rem;font-weight:800;color:#0D7C86;line-height:1.1;margin:.5rem 0}
+.kpi-sub{display:flex;align-items:center;gap:.45rem;font-size:.88rem;color:var(--muted)}
+.kpi-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.kpi-ico{width:54px;height:54px;border-radius:50%;background:#cdeef0;color:#0D7C86;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi-pair{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+.kpi-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:1rem 1.05rem;box-shadow:0 1px 3px rgba(15,23,42,.05);min-width:0}
+.kpi-card .kpi-label svg{color:var(--muted);flex-shrink:0}
+.kpi-card .kpi-label{font-size:.68rem;letter-spacing:.04em;white-space:nowrap}
+.kpi-card .kpi-label svg{width:18px;height:18px}
+.kpi-num{font-size:clamp(1.15rem,5.6vw,1.6rem);font-weight:800;line-height:1.1;margin:.55rem 0 .4rem;white-space:nowrap}
+
 .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
 .card-title{font-size:1rem;font-weight:600;margin-bottom:1rem}
 
@@ -550,23 +565,28 @@ button.tc-pill{cursor:pointer}
 
     <!-- HOME PAGE -->
     <div id="page-home" class="page active">
-      <div class="page-header">
+      <div class="page-header" style="justify-content:space-between;align-items:flex-start;gap:.75rem">
         <h1 id="home-greeting">Hello!</h1>
-        <p id="home-date"></p>
+        <div class="home-date-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span id="home-date"></span></div>
       </div>
-      <div class="stats-row">
-        <div class="stat-card accent">
-          <div class="label">This Week's Earnings</div>
-          <div class="value" id="home-earnings">RM 0.00</div>
+      <div class="kpi-hero">
+        <div>
+          <div class="kpi-label" style="color:var(--teal)">This Week's Earnings</div>
+          <div class="kpi-big" id="home-earnings">RM 0.00</div>
+          <div class="kpi-sub"><i class="kpi-dot"></i><span id="home-paid-sub">0 of 0 trips paid</span></div>
         </div>
-        <div class="stat-card">
-          <div class="label">Total Orders</div>
-          <div class="value" id="home-orders">0</div>
-          <div style="font-size:.8rem;color:var(--muted);margin-top:.25rem">trips this week</div>
+        <div class="kpi-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13a1 1 0 0 1 1 1v3"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><circle cx="17" cy="14" r=".6" fill="currentColor"/></svg></div>
+      </div>
+      <div class="kpi-pair">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Orders<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg></div>
+          <div class="kpi-num" id="home-orders">0</div>
+          <div class="kpi-sub">trips this week</div>
         </div>
-        <div class="stat-card">
-          <div class="label">Pending Payment</div>
-          <div class="value" id="home-pending" style="color:var(--warning)">RM 0.00</div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending Payment<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="kpi-num" id="home-pending" style="color:#d97706">RM 0.00</div>
+          <div class="kpi-sub">awaiting settlement</div>
         </div>
       </div>
       <div class="card-title" style="margin-bottom:.75rem">Upcoming Trips</div>
@@ -1993,7 +2013,8 @@ function showApp() {
   document.getElementById('fab-btn').style.display = isReadOnly ? 'none' : 'flex';
   const tripsBtn = document.getElementById('trips-add-btn');
   if (tripsBtn) tripsBtn.style.display = isReadOnly ? 'none' : 'flex';
-  document.getElementById('home-date').textContent = new Date().toLocaleDateString('en-MY', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  (() => { const n = new Date(), L = (o) => n.toLocaleDateString('en-GB', o);
+    document.getElementById('home-date').textContent = `${L({weekday:'short'})}, ${n.getDate()} ${L({month:'short'})} ${n.getFullYear()}`; })();
   // Show Add to Home Screen banner after 4 seconds
   setTimeout(showA2hsBanner, 4000);
   // Register push notifications for all users including admin
@@ -3004,6 +3025,8 @@ function renderHome() {
   document.getElementById('home-earnings').textContent = `RM ${earnings.toFixed(2)}`;
   document.getElementById('home-orders').textContent = weekTrips.length;
   document.getElementById('home-pending').textContent = `RM ${pending.toFixed(2)}`;
+  const paidN = weekTrips.filter(t => t.paid).length;
+  document.getElementById('home-paid-sub').textContent = `${paidN} of ${weekTrips.length} trip${weekTrips.length === 1 ? '' : 's'} paid`;
   const upcoming = trips.filter(t => !t.completed && !t.cancelled)
     .sort((a,b) => new Date(a.date+'T'+a.time) - new Date(b.date+'T'+b.time))
     .slice(0, 5);
