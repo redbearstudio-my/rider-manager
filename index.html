@@ -416,6 +416,68 @@ button.tc-pill{cursor:pointer}
 .toast.success{background:#166534}
 .toast.error{background:#991b1b}
 
+/* ── NEW TRIP MODAL (compact) ── */
+.tm{max-height:94vh}
+.tm .modal-header{padding:.8rem 1rem}
+.tm .modal-header h2{font-size:1.1rem}
+.tm .modal-body{padding:.85rem 1rem 1rem}
+.tm .modal-close{background:#f1f5f9;color:#475569}
+.tm-seg{display:flex;gap:2px;background:#f1f5f9;border-radius:10px;padding:3px;margin-bottom:.75rem}
+.tm-seg .billing-tab{flex:1;border:none;background:transparent;border-radius:8px;padding:.5rem .25rem;font-size:.82rem;color:#64748b;box-shadow:none}
+.tm-seg .billing-tab:hover{color:#0D7C86}
+.tm-seg .billing-tab.active{background:#0D7C86;color:#fff;box-shadow:none}
+.tm-type{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+.tm-type .trip-type-btn{border:none;border-radius:0;border-right:1px solid var(--border);padding:.55rem .2rem;font-size:.8rem;background:#fff}
+.tm-type .trip-type-btn:last-child{border-right:none}
+.tm-type .trip-type-btn.active{background:#0D7C86;color:#fff}
+.tm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .75rem}
+.tm-f label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.25rem}
+.tm-f input,.tm-f select,.tm-sel{width:100%;height:40px;padding:0 .75rem;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:.875rem;background:#fff;box-sizing:border-box;outline:none;color:var(--text)}
+.tm-f input:focus,.tm-f select:focus{border-color:#0D7C86}
+.tm-f textarea{width:100%;height:40px;min-height:40px;padding:.55rem .75rem;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:.875rem;line-height:1.3;resize:none;overflow:hidden;box-sizing:border-box;outline:none}
+.tm-f textarea:focus{border-color:#0D7C86}
+.tm-ic{position:relative}
+.tm-ic svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:#64748b;pointer-events:none}
+.tm-ic input{padding-left:2.1rem}
+.tm-sel{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
+.tm-f select#t-status{border-radius:999px;font-weight:600;background:#fef3c7;border-color:#fcd34d;color:#92400e}
+.tm-f select#t-status:has(option[value="completed"]:checked){background:#dcfce7;border-color:#86efac;color:#166534}
+.tm-f select#t-status:has(option[value="cancelled"]:checked){background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.tm-box{border:1px solid #e2e8f0;border-radius:14px;padding:.7rem .75rem;background:rgba(248,250,252,.6);margin:.75rem 0}
+.tm-boxh{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:.45rem}
+.tm-namerow{display:flex;gap:.4rem}
+.tm-namerow input{flex:1;min-width:0;height:40px;padding:0 .75rem;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:.875rem;background:#fff;outline:none;box-sizing:border-box}
+.tm-namerow input:focus{border-color:#0D7C86}
+.tm-iconbtn{width:40px;height:40px;flex-shrink:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:#0D7C86;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tm-contacts{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.55rem}
+.tm-contacts #t-contact-list{display:contents}
+.tm #t-contact-list .loc-row{display:inline-flex;align-items:center;margin:0;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;padding:.05rem .25rem .05rem .75rem;gap:.1rem}
+.tm #t-contact-list .loc-num{display:none}
+.tm #t-contact-list .loc-row input{flex:none;width:7.6rem;border:none;padding:.35rem 0;background:transparent;font-size:.85rem}
+.tm #t-contact-list .btn-remove{width:22px;height:22px;border:none;border-radius:50%;background:#f1f5f9;color:#64748b;font-size:.65rem}
+.tm .tm-pill{width:auto;margin:0;padding:.35rem .85rem;border:1.5px solid #0D7C86;border-radius:999px;background:#fff;color:#0D7C86;font-size:.8rem;font-weight:600}
+.tm .tm-link{width:auto;margin:0;padding:.35rem .4rem;border:none;background:transparent;color:#64748b;font-size:.78rem;font-weight:600}
+.tm-route{margin:.75rem 0}
+.tm-pt{position:relative;padding-left:1.7rem}
+.tm-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.25rem;line-height:1rem}
+.tm-pt::before{content:'';position:absolute;left:.15rem;top:2.05rem;width:.8rem;height:.8rem;border-radius:50%}
+.tm-pt.pick::before{background:#16A34A;box-shadow:0 0 0 3px #dcfce7}
+.tm-pt.drop::before{background:#EF4444;box-shadow:0 0 0 3px #fee2e2}
+.tm-pt.pick::after{content:'';position:absolute;left:.55rem;top:2.75rem;bottom:0;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tm-pt.drop::after{content:'';position:absolute;left:.55rem;top:0;height:1.95rem;border-left:2px dashed #cbd5e1;transform:translateX(-1px)}
+.tm-stops{display:flex;align-items:center;gap:.5rem;margin-top:.1rem}
+.tm .loc-row{margin-bottom:.4rem;gap:.3rem}
+.tm .loc-num{display:none}
+.tm .loc-field{position:relative;flex:1;min-width:0}
+.tm .loc-field input{width:100%;height:40px;padding:0 2rem 0 2.15rem;border:1.5px solid var(--border);border-radius:10px;font-size:.875rem;box-sizing:border-box}
+.tm .loc-field .loc-pin{position:absolute;left:.3rem;top:50%;transform:translateY(-50%);width:28px;height:28px;padding:0;border:none;background:transparent;color:#0D7C86;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tm .loc-field .btn-remove{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);width:24px;height:24px;border:none;background:transparent;color:#94a3b8;font-size:.8rem;border-radius:50%}
+.tm .loc-row .btn-move{width:30px;height:40px;padding:0;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:.9rem;font-weight:700;cursor:pointer}
+.tm .toggle-row{padding:.7rem 0 .1rem;border-bottom:none}
+.tm .modal-footer{position:sticky;bottom:0;background:#fff;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;padding:.75rem 1rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+.tm .modal-footer .btn-cancel{background:#f1f5f9;border-color:#f1f5f9;color:#475569;border-radius:10px;padding:.7rem;font-weight:600}
+.tm .modal-footer .btn-save{background:#0D7C86;border-radius:10px;padding:.7rem}
+
 /* EMPTY STATE */
 .empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
 .empty svg{margin-bottom:1rem;opacity:.35}
@@ -1099,18 +1161,18 @@ button.tc-pill{cursor:pointer}
 
 <!-- TRIP MODAL -->
 <div class="modal-overlay" id="trip-modal">
-  <div class="modal">
+  <div class="modal tm">
     <div class="modal-header">
       <h2 id="trip-modal-title">New Trip</h2>
-      <button class="modal-close" onclick="closeModal('trip-modal')">✕</button>
+      <button class="modal-close" onclick="closeModal('trip-modal')" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="trip-id-edit">
 
       <!-- Mode tabs (only shown for new trips) -->
-      <div id="trip-mode-tabs" style="display:flex;gap:.5rem;margin-bottom:1rem">
-        <button class="billing-tab active" id="trip-tab-form" onclick="switchTripTab('form')" style="flex:1">✏️ Fill Form</button>
-        <button class="billing-tab" id="trip-tab-paste" onclick="switchTripTab('paste')" style="flex:1">📋 Paste Text</button>
+      <div id="trip-mode-tabs" class="tm-seg">
+        <button class="billing-tab active" id="trip-tab-form" onclick="switchTripTab('form')">✏️ Fill Form</button>
+        <button class="billing-tab" id="trip-tab-paste" onclick="switchTripTab('paste')">📋 Paste Text</button>
       </div>
 
       <!-- Paste panel -->
@@ -1133,43 +1195,44 @@ button.tc-pill{cursor:pointer}
 
       <!-- Form panel -->
       <div id="trip-form-panel">
-      <div class="form-row" style="display:flex;gap:.5rem;flex-wrap:nowrap">
-        <div class="form-group" style="flex:1.4"><label>Date *</label><input type="date" id="t-date"></div>
-        <div class="form-group" style="flex:1"><label>Time *</label><input type="time" id="t-time"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Guest Name</label>
-          <div style="display:flex;gap:.4rem">
-            <input type="text" id="t-name" placeholder="Guest name" style="flex:1">
-            <button type="button" onclick="openPickCustomerModal()" title="Pick saved customer" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:0 .6rem;cursor:pointer;display:flex;align-items:center"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--teal)"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 017 0"/><line x1="2" y1="7" x2="4" y2="7"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="2" y1="17" x2="4" y2="17"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Guest Contact(s) <span style="color:var(--muted);font-weight:400;font-size:.8rem">(Optional)</span></label>
-        <div id="t-contact-list"></div>
-        <button type="button" class="loc-add-btn" onclick="addContactField()">+ Add Contact</button>
-      </div>
-      <div class="form-group">
-        <label>Pickup Locations *</label>
-        <div id="t-pickup-list"></div>
-        <button type="button" class="loc-add-btn" onclick="addLocField('t-pickup-list')">+ Add Pickup Location</button>
-      </div>
-      <div class="form-group">
-        <label>Dropoff Locations *</label>
-        <div id="t-dropoff-list"></div>
-        <button type="button" class="loc-add-btn" onclick="addLocField('t-dropoff-list')">+ Add Dropoff Location</button>
-      </div>
-      <div class="form-group">
-        <label>Trip Type</label>
-        <div style="display:flex;gap:.5rem">
+        <div class="tm-type">
           <button type="button" class="trip-type-btn active" id="tt-one_way" onclick="setTripType('one_way')">🔀 One Way</button>
           <button type="button" class="trip-type-btn" id="tt-two_way" onclick="setTripType('two_way')">↩ Two Way</button>
           <button type="button" class="trip-type-btn" id="tt-hourly" onclick="setTripType('hourly')">⏱ Hourly</button>
         </div>
         <input type="hidden" id="t-trip-type" value="one_way">
-      </div>
+
+        <div class="tm-grid2" style="margin-top:.75rem">
+          <div class="tm-f"><label>Date *</label><div class="tm-ic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><input type="date" id="t-date"></div></div>
+          <div class="tm-f"><label>Time *</label><div class="tm-ic"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><input type="time" id="t-time"></div></div>
+        </div>
+
+        <div class="tm-box">
+          <div class="tm-boxh">Guest</div>
+          <div class="tm-namerow">
+            <input type="text" id="t-name" placeholder="Guest name">
+            <button type="button" class="tm-iconbtn" onclick="openPickCustomerModal()" title="Pick saved customer"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--teal)"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 017 0"/><line x1="2" y1="7" x2="4" y2="7"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="2" y1="17" x2="4" y2="17"/></svg></button>
+          </div>
+          <div class="tm-contacts">
+            <div id="t-contact-list"></div>
+            <button type="button" class="loc-add-btn tm-pill" onclick="addContactField()">+ Add contact</button>
+          </div>
+        </div>
+
+        <div class="tm-route">
+          <div class="tm-pt pick">
+            <div class="tm-lbl">Pickup Location *</div>
+            <div id="t-pickup-list"></div>
+          </div>
+          <div class="tm-pt drop">
+            <div class="tm-lbl">Dropoff Location *</div>
+            <div id="t-dropoff-list"></div>
+            <div class="tm-stops">
+              <button type="button" class="loc-add-btn tm-pill" onclick="addLocField('t-dropoff-list')">+ Add stop</button>
+              <button type="button" class="loc-add-btn tm-link" onclick="addLocField('t-pickup-list')">+ Add pickup</button>
+            </div>
+          </div>
+        </div>
 
       <!-- Two Way: return date/time -->
       <div id="t-return-section" style="display:none;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:var(--radius-sm);padding:.875rem;margin-bottom:.5rem">
@@ -1189,6 +1252,7 @@ button.tc-pill{cursor:pointer}
         <div style="font-size:.75rem;color:#0369a1;margin-top:.5rem">Pickup/dropoff pre-filled reversed. Edit if needed.</div>
       </div>
 
+
       <!-- Hourly: rate and estimated hours -->
       <div id="t-hourly-section" style="display:none;background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:var(--radius-sm);padding:.875rem;margin-bottom:.5rem">
         <div style="font-size:.8rem;font-weight:700;color:#7c3aed;margin-bottom:.625rem">⏱ Hourly Rate Details</div>
@@ -1200,15 +1264,13 @@ button.tc-pill{cursor:pointer}
         <button type="button" onclick="updateHourlyPreview()" style="width:100%;margin-top:.5rem;padding:.5rem;background:#7c3aed;color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer">⟳ Calculate Total</button>
       </div>
 
-      <div class="form-group"><label>Charge (RM) *</label><input type="number" id="t-charge" min="0" step="0.01" placeholder="0.00"></div>
-      <div id="t-linked-trip-info" style="display:none"></div>
-      <div class="form-group"><label>Notes (Optional)</label><textarea id="t-notes" placeholder="e.g. This is VIP"></textarea></div>
-      <div class="stepper-group">
-        <div class="stepper-group-label" onclick="toggleSection('pax-section','pax-chevron')" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none">
-          <span>Passengers <span id="pax-summary" style="font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0">· 1A</span></span>
-          <span id="pax-chevron" style="font-size:.9rem;transition:transform .2s">▼</span>
-        </div>
-        <div id="pax-section" style="display:none">
+
+        <div class="tm-grid2">
+          <div class="tm-f"><label>Charge (RM) *</label><input type="number" id="t-charge" min="0" step="0.01" placeholder="0.00"></div>
+          <div class="tm-f"><label>Passengers</label>
+            <button type="button" class="tm-sel" onclick="toggleSection('pax-section','pax-chevron')"><span id="pax-summary">1A</span><span id="pax-chevron" style="display:inline-block;font-size:.8rem;transition:transform .2s;color:var(--muted)">▾</span></button>
+          </div>
+        <div id="pax-section" style="display:none;grid-column:1/-1">
           <div class="stepper-card">
             <div class="stepper-row">
               <span class="stepper-label">Adults</span>
@@ -1228,13 +1290,18 @@ button.tc-pill{cursor:pointer}
             </div>
           </div>
         </div>
-      </div>
-      <div class="stepper-group">
-        <div class="stepper-group-label" onclick="toggleSection('lug-section','lug-chevron')" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none">
-          <span>Luggage <span id="lug-summary" style="font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0">· None</span></span>
-          <span id="lug-chevron" style="font-size:.9rem;transition:transform .2s">▼</span>
-        </div>
-        <div id="lug-section" style="display:none">
+
+          <div class="tm-f"><label>Luggage</label>
+            <button type="button" class="tm-sel" onclick="toggleSection('lug-section','lug-chevron')"><span id="lug-summary">None</span><span id="lug-chevron" style="display:inline-block;font-size:.8rem;transition:transform .2s;color:var(--muted)">▾</span></button>
+          </div>
+          <div class="tm-f"><label>Status</label>
+            <select id="t-status">
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+        <div id="lug-section" style="display:none;grid-column:1/-1">
           <div class="stepper-card">
             <div class="stepper-row">
               <span class="stepper-label">Big</span>
@@ -1262,29 +1329,26 @@ button.tc-pill{cursor:pointer}
             </div>
           </div>
         </div>
-      </div>
+
+        </div>
       <input type="hidden" id="t-adults" value="1">
       <input type="hidden" id="t-kids" value="0">
       <input type="hidden" id="t-big" value="0">
       <input type="hidden" id="t-medium" value="0">
       <input type="hidden" id="t-small" value="0">
-      <div class="form-group"><label>Status</label>
-        <select id="t-status">
-          <option value="pending">Pending</option>
-          <option value="completed">Completed</option>
-          <option value="cancelled">Cancelled</option>
-        </select>
-      </div>
-      <div id="t-cancel-reason-row" class="form-group" style="display:none"><label>Cancellation Reason</label><input type="text" id="t-cancel-reason" placeholder="Reason for cancellation"></div>
-      <div class="toggle-row">
-        <div>
-          <div style="font-size:.875rem;font-weight:500">Payment Received</div>
-          <div style="font-size:.8rem;color:var(--muted)">Mark trip as paid</div>
+
+        <div id="t-linked-trip-info" style="display:none"></div>
+        <div id="t-cancel-reason-row" class="tm-f" style="display:none;margin-top:.6rem"><label>Cancellation Reason</label><input type="text" id="t-cancel-reason" placeholder="Reason for cancellation"></div>
+        <div class="tm-f" style="margin-top:.6rem"><label>Notes (Optional)</label><textarea id="t-notes" rows="1" placeholder="e.g. This is VIP" onfocus="tmGrow(this)" oninput="tmGrow(this)" onblur="tmShrink(this)"></textarea></div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:.875rem;font-weight:600">Payment Received</div>
+            <div style="font-size:.75rem;color:var(--muted)">Mark trip as paid</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="t-paid"><span class="toggle-slider"></span></label>
         </div>
-        <label class="toggle"><input type="checkbox" id="t-paid"><span class="toggle-slider"></span></label>
-      </div>
-    </div>
       </div> <!-- end trip-form-panel -->
+    </div> <!-- end modal-body -->
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal('trip-modal')">Cancel</button>
       <button class="btn-save" onclick="saveTrip()">Save Trip</button>
@@ -3255,11 +3319,13 @@ function addLocField(containerId, value = '') {
   row.className = 'loc-row';
   const inputId = `${containerId}-input-${Date.now()}-${Math.floor(Math.random()*1000)}`;
   row.innerHTML = `<span class="loc-num">${index}</span>
-    <input type="text" id="${inputId}" placeholder="Enter address" value="${value.replace(/"/g,'&quot;')}">
-    <button type="button" onclick="openPickLocationModal('${inputId}')" title="Pick saved location" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;padding:.32rem .5rem;display:flex;align-items:center"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--teal)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-    <button type="button" class="btn-move btn-move-up" onclick="moveLocField(this,-1)" title="Move up" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.95rem;font-weight:700;padding:.35rem .55rem;line-height:1">↑</button>
-    <button type="button" class="btn-move btn-move-down" onclick="moveLocField(this,1)" title="Move down" style="background:#fff;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.95rem;font-weight:700;padding:.35rem .55rem;line-height:1">↓</button>
-    <button type="button" class="btn-remove" onclick="removeLocField(this)" title="Remove">✕</button>`;
+    <div class="loc-field">
+      <button type="button" class="loc-pin" onclick="openPickLocationModal('${inputId}')" title="Pick saved location"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+      <input type="text" id="${inputId}" placeholder="Enter address" value="${value.replace(/"/g,'&quot;')}">
+      <button type="button" class="btn-remove" onclick="removeLocField(this)" title="Clear / remove">✕</button>
+    </div>
+    <button type="button" class="btn-move btn-move-up" onclick="moveLocField(this,-1)" title="Move up">↑</button>
+    <button type="button" class="btn-move btn-move-down" onclick="moveLocField(this,1)" title="Move down">↓</button>`;
   container.appendChild(row);
   renumberLocs(container);
 }
@@ -3628,7 +3694,7 @@ function switchTripTab(tab) {
   document.getElementById('trip-tab-paste').classList.toggle('active', tab === 'paste');
   document.getElementById('trip-form-panel').style.display = tab === 'form' ? '' : 'none';
   document.getElementById('trip-paste-panel').style.display = tab === 'paste' ? '' : 'none';
-  document.querySelector('.modal-footer').style.display = tab === 'paste' ? 'none' : '';
+  document.querySelector('#trip-modal .modal-footer').style.display = tab === 'paste' ? 'none' : '';
 }
 
 async function parseTrip() {
@@ -3821,6 +3887,7 @@ function openTripModal(trip = null) {
   // Strip [linked:...] tag from notes display — stored internally, not shown to user
   const cleanNotes = isEdit ? (trip.notes || '').replace(/\s*·?\s*\[linked:[^\]]+\]/g, '').replace(/^\s*·?\s*/, '').trim() : '';
   document.getElementById('t-notes').value = cleanNotes;
+  tmGrow(document.getElementById('t-notes')); if (!cleanNotes) tmShrink(document.getElementById('t-notes'));
   document.getElementById('t-paid').checked = isEdit ? trip.paid : false;
   document.getElementById('t-cancel-reason').value = isEdit ? (trip.cancellation_reason || '') : '';
   updateCancelRow();
@@ -4691,6 +4758,8 @@ function showTextFallback(text) {
 }
 
 
+function tmGrow(el) { el.style.height = 'auto'; el.style.height = Math.max(40, el.scrollHeight) + 'px'; }
+function tmShrink(el) { if (!el.value.trim()) el.style.height = '40px'; }
 function toggleSection(sectionId, chevronId) {
   const section = document.getElementById(sectionId);
   const chevron = document.getElementById(chevronId);
@@ -4706,7 +4775,7 @@ function updatePaxSummary() {
   if (a) parts.push(`${a}A`);
   if (k) parts.push(`${k}K`);
   const el = document.getElementById('pax-summary');
-  if (el) el.textContent = parts.length ? `· ${parts.join(', ')}` : '· None';
+  if (el) el.textContent = parts.length ? parts.join(', ') : 'None';
 }
 
 function updateLugSummary() {
@@ -4718,7 +4787,7 @@ function updateLugSummary() {
   if (m) parts.push(`${m}M`);
   if (s) parts.push(`${s}S`);
   const el = document.getElementById('lug-summary');
-  if (el) el.textContent = parts.length ? `· ${parts.join(', ')}` : '· None';
+  if (el) el.textContent = parts.length ? parts.join(', ') : 'None';
 }
 
 
