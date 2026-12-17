@@ -1849,7 +1849,8 @@ let appSettings = {};
 let isReadOnly = false;
 let currentUser = null, userProfile = null;
 let trips = [], expenses = [], busyTimes = [];
-let calDate = new Date(), calSelected = new Date().toISOString().slice(0,10);
+function localDateKey(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+let calDate = new Date(), calSelected = localDateKey(), calLastDay = localDateKey();
 let tripTab = 'upcoming', reportPeriod = 'week', historyNewest = true;
 let expActiveCat = 'All';
 let adminFilter = 'all';
@@ -2168,7 +2169,12 @@ function navigate(page) {
   history.pushState({ page }, '');
   if (page === 'calendar') {
     const t = new Date();
-    if (!calSelected) calSelected = t.toISOString().slice(0,10);
+    // New day since the app was loaded/last opened (e.g. PWA left open overnight): jump to today
+    if (!calSelected || calLastDay !== localDateKey(t)) {
+      calLastDay = localDateKey(t);
+      calSelected = calLastDay;
+      calDate = new Date(t.getFullYear(), t.getMonth(), 1);
+    }
     renderCalendar();
   }
   if (page === 'admin') renderAdminPanel();
@@ -4442,7 +4448,7 @@ function calPrev() { calDate = new Date(calDate.getFullYear(), calDate.getMonth(
 function calNext() { calDate = new Date(calDate.getFullYear(), calDate.getMonth()+1, 1); renderCalendar(); }
 function calGoToday() {
   const t = new Date(); calDate = new Date(t.getFullYear(), t.getMonth(), 1);
-  const key = t.toISOString().slice(0,10); calSelected = key;
+  const key = localDateKey(t); calSelected = key;
   renderCalendar(); showCalDetail(key);
 }
 function selectCalDay(key) {
