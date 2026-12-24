@@ -3159,9 +3159,9 @@ function renderHome() {
     strip.classList.toggle('empty', n === 0);
     document.getElementById('ts-count').textContent = n === 0 ? 'No trips today' : `${n} ${n === 1 ? 'trip' : 'trips'} remaining`;
     if (n) {
-      const [hh, mm] = String(todayLeft[0].time || '00:00').split(':').map(Number);
-      const t12 = `${hh % 12 || 12}:${String(mm || 0).padStart(2,'0')} ${hh >= 12 ? 'PM' : 'AM'}`;
-      timeEl.textContent = n === 1 ? `Starts ${t12}` : `Next starts ${t12}`;
+      const fmt = tm => { const [hh, mm] = String(tm || '00:00').split(':').map(Number);
+        return `${hh % 12 || 12}${mm ? ':' + String(mm).padStart(2,'0') : ''}${hh >= 12 ? 'pm' : 'am'}`; };
+      timeEl.textContent = todayLeft.map(t => fmt(t.time)).join(', ');
       timeEl.style.display = '';
     } else timeEl.style.display = 'none';
   }
