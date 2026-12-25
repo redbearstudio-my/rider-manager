@@ -510,14 +510,17 @@ button.tc-pill{cursor:pointer}
 }
 
 /* ── HOME TODAY STRIP ── */
-.today-strip{display:flex;align-items:center;gap:.5rem;min-width:0;padding:.5rem .8rem;margin-bottom:.75rem;border:1.5px solid var(--border);border-radius:14px;background:#f1f5f9;cursor:pointer}
+.today-strip{display:flex;align-items:center;gap:.6rem;min-width:0;padding:.65rem .85rem;margin-bottom:.75rem;border:1.5px solid var(--border);border-radius:14px;background:#f1f5f9;cursor:pointer}
 .today-strip .ts-label{font-size:.9rem;font-weight:700;color:var(--text);flex-shrink:0}
 .today-strip .ts-dot{width:10px;height:10px;border-radius:50%;background:#10b981;flex-shrink:0}
 .today-strip.empty .ts-dot{background:#94a3b8}
 .today-strip .ts-main{text-align:left;align-items:flex-start;display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
 .today-strip .ts-count{font-size:.9rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .today-strip.empty .ts-count{color:var(--muted);font-weight:500}
-.today-strip .ts-time{font-size:.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-strip .ts-time{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.25rem}
+.today-strip .ts-chip{background:#0D7C86;color:#fff;font-size:1rem;font-weight:700;line-height:1;padding:.32rem .65rem;border-radius:999px;letter-spacing:.01em}
+.today-strip .ts-num{font-size:1.6rem;font-weight:800;color:#0D7C86;line-height:1;margin-right:.1rem;vertical-align:-.1rem}
+.today-strip .ts-count{font-size:1rem;overflow:visible;white-space:normal}
 .today-strip .ts-chev{color:var(--muted);flex-shrink:0}
 .today-strip.empty .ts-chev{display:none}
 
@@ -3157,11 +3160,11 @@ function renderHome() {
   if (strip) {
     const n = todayLeft.length, timeEl = document.getElementById('ts-time');
     strip.classList.toggle('empty', n === 0);
-    document.getElementById('ts-count').textContent = n === 0 ? 'No trips today' : `${n} ${n === 1 ? 'trip' : 'trips'} remaining`;
+    document.getElementById('ts-count').innerHTML = n === 0 ? 'No trips today' : `<b class="ts-num">${n}</b> ${n === 1 ? 'trip' : 'trips'} remaining`;
     if (n) {
       const fmt = tm => { const [hh, mm] = String(tm || '00:00').split(':').map(Number);
         return `${hh % 12 || 12}${mm ? ':' + String(mm).padStart(2,'0') : ''}${hh >= 12 ? 'pm' : 'am'}`; };
-      timeEl.textContent = todayLeft.map(t => fmt(t.time)).join(', ');
+      timeEl.innerHTML = todayLeft.map(t => `<span class="ts-chip">${fmt(t.time)}</span>`).join('');
       timeEl.style.display = '';
     } else timeEl.style.display = 'none';
   }
