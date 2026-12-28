@@ -509,6 +509,14 @@ button.tc-pill{cursor:pointer}
   .stats-row{grid-template-columns:1fr 1fr}
 }
 
+/* ── REPORT DATE RANGE ── */
+.rep-filter-toggle{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;margin-bottom:.6rem;cursor:pointer;color:var(--text)}
+.rep-filter-toggle input{width:18px;height:18px;accent-color:#0D7C86}
+.rep-range{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem}
+.rep-range-f label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.25rem}
+.rep-range-f input{width:100%;height:40px;padding:0 .6rem;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:.875rem;box-sizing:border-box;background:#fff}
+#rep-period-tabs.disabled{opacity:.4;pointer-events:none}
+
 /* ── HOME TODAY STRIP ── */
 .today-strip{display:flex;align-items:center;gap:.6rem;min-width:0;padding:.65rem .85rem;margin-bottom:.75rem;border:1.5px solid var(--border);border-radius:14px;background:#f1f5f9;cursor:pointer}
 .today-strip .ts-label{font-size:.9rem;font-weight:700;color:var(--text);flex-shrink:0}
@@ -829,7 +837,12 @@ button.tc-pill{cursor:pointer}
         <h1>Report</h1>
         <p>Financial overview</p>
       </div>
-      <div class="period-tabs">
+      <label class="rep-filter-toggle"><input type="checkbox" id="rep-use-range" onchange="toggleReportRange()"> Filter by date</label>
+      <div class="rep-range" id="rep-range" style="display:none">
+        <div class="rep-range-f"><label>From</label><input type="date" id="rep-from" onchange="renderReport()"></div>
+        <div class="rep-range-f"><label>To</label><input type="date" id="rep-to" onchange="renderReport()"></div>
+      </div>
+      <div class="period-tabs" id="rep-period-tabs">
         <button class="period-tab active" onclick="setReportPeriod('week',this)">This Week</button>
         <button class="period-tab" onclick="setReportPeriod('lastweek',this)">Last Week</button>
         <button class="period-tab" onclick="setReportPeriod('month',this)">This Month</button>
@@ -4728,10 +4741,34 @@ function getPeriodRange(p) {
   }
   return { s, e };
 }
+function toggleReportRange() {
+  const on = document.getElementById('rep-use-range').checked;
+  document.getElementById('rep-range').style.display = on ? '' : 'none';
+  document.getElementById('rep-period-tabs').classList.toggle('disabled', on);
+  if (on) {
+    const f = document.getElementById('rep-from'), t = document.getElementById('rep-to');
+    const now = new Date();
+    if (!f.value) f.value = localDateKey(new Date(now.getFullYear(), now.getMonth(), 1));
+    if (!t.value) t.value = localDateKey(now);
+  }
+  renderReport();
+}
 function renderReport() {
-  const { s, e } = getPeriodRange(reportPeriod);
-  const pt = trips.filter(t => { const d = new Date(t.date); return d >= s && d < e && !t.cancelled; });
-  const pe = expenses.filter(ex => { const d = new Date(ex.date); return d >= s && d < e; });
+  const useRange = document.getElementById('rep-use-range')?.checked;
+  const sub = document.getElementById('rep-sub');
+  let inRange;
+  if (useRange) {
+    let from = document.getElementById('rep-from').value, to = document.getElementById('rep-to').value;
+    if (from && to && from > to) [from, to] = [to, from];
+    inRange = d => (!from || d >= from) && (!to || d <= to);   // inclusive, YYYY-MM-DD string compare
+    if (sub) sub.textContent = `${from || '…'} → ${to || '…'} · Earnings − Expenses`;
+  } else {
+    const { s, e } = getPeriodRange(reportPeriod);
+    inRange = ds => { const d = new Date(ds); return d >= s && d < e; };
+    if (sub) sub.textContent = 'Earnings − Expenses';
+  }
+  const pt = trips.filter(t => inRange(t.date) && !t.cancelled);
+  const pe = expenses.filter(ex => inRange(ex.date));
   const earn = pt.reduce((sum,t) => sum + parseFloat(t.charge||0), 0);
   const exp = pe.reduce((sum,ex) => sum + parseFloat(ex.amount||0), 0);
   const net = earn - exp;
@@ -4741,7 +4778,7 @@ function renderReport() {
   const paidT = pt.filter(t => t.paid), unpaidT = pt.filter(t => !t.paid);
   const paidAmt = paidT.reduce((s,t) => s+parseFloat(t.charge||0),0);
   const unpaidAmt = unpaidT.reduce((s,t) => s+parseFloat(t.charge||0),0);
-  const cancelledT = trips.filter(t => { const d = new Date(t.date); return d >= s && d < e && t.cancelled; });
+  const cancelledT = trips.filter(t => inRange(t.date) && t.cancelled);
   document.getElementById('rep-payment').innerHTML = `
     <div style="display:flex;justify-content:space-between;font-size:.875rem;padding:.5rem 0;border-bottom:1px solid var(--border)">
       <span>Paid</span><span style="font-weight:600;color:var(--success)">RM ${paidAmt.toFixed(2)} <span style="color:var(--muted);font-weight:400">(${paidT.length} trips)</span></span>
