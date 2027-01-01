@@ -2308,7 +2308,7 @@ function openSettingsModal(type) {
 async function toggleNotifications(enabled) {
   const label = document.getElementById('stg-notif-label');
   if (enabled) {
-    await registerPush();
+    await registerPush(true);
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
     if (!sub) {
@@ -2317,7 +2317,9 @@ async function toggleNotifications(enabled) {
       return;
     }
     label.textContent = 'On';
+    if (userProfile) userProfile.notification_enabled = true;
   } else {
+    if (userProfile) userProfile.notification_enabled = false;
     await unsubscribePush();
     label.textContent = 'Off';
   }
@@ -2341,7 +2343,7 @@ async function renderSettingsNotifications() {
   if ('serviceWorker' in navigator && 'PushManager' in window) {
     const reg = await navigator.serviceWorker.register('/sw.js');
     const sub = await reg.pushManager.getSubscription();
-    const isOn = !!sub;
+    const isOn = !!sub && userProfile?.notification_enabled !== false;
     document.getElementById('stg-notif-toggle').checked = isOn;
     document.getElementById('stg-notif-label').textContent = isOn ? 'On' : 'Off';
   }
@@ -5987,9 +5989,12 @@ function urlBase64ToUint8Array(base64String) {
   return new Uint8Array([...rawData].map(c => c.charCodeAt(0)));
 }
 
-async function registerPush() {
+async function registerPush(userInitiated = false) {
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
   if (!currentUser) return;
+  // Automatic (on app open) registration must never override the user's choice:
+  // once notifications were turned off (notification_enabled === false) only the Settings toggle may re-enable them.
+  if (!userInitiated && userProfile?.notification_enabled === false) return;
   try {
     const reg = await navigator.serviceWorker.register('/sw.js');
     await navigator.serviceWorker.ready;
